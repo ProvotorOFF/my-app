@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect } from "react";
+import { Animated, StyleSheet, Text, useAnimatedValue, View } from "react-native";
 import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
 import Button from "../shared/Button";
 import { STYLES } from "../tokens";
@@ -11,6 +12,16 @@ export default function Index() {
   const insets = useSafeAreaInsets();
   const styles = createStyles(insets);
 
+  const animatedValue = useAnimatedValue(-300)
+
+  useEffect(() => {
+    Animated.timing(animatedValue, {
+        toValue: 0,
+        duration: 500,
+        useNativeDriver: true
+    }).start()
+  }, [animatedValue])
+
   return (
     <View style={styles.container}>
       <View style={styles.background}>
@@ -18,7 +29,7 @@ export default function Index() {
         <View style={styles.fade} />
       </View>
       <View style={styles.startForm}>
-        <Text style={styles.header}>Одно из самых вкусных кофе в городе!</Text>
+        <Animated.Text style={{...styles.header, transform: [{ translateY: animatedValue }]}}>Одно из самых вкусных кофе в городе!</Animated.Text>
         <Text style={styles.text}>Свежие зёрна, настоящая арабика и бережная обжарка</Text>
         <Button text="Начать" />
       </View>

@@ -6,7 +6,8 @@ export const STYLES = {
         align: "center"
     },
     colors: {
-        orange: "#C67C4E"
+        orange: "#C67C4E",
+        darkOrange: "#A76237"
     },
     buttons: {
         radius: 16,
