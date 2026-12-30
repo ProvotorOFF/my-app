@@ -1,10 +1,40 @@
 import { STYLES } from "@/tokens";
-import { Pressable, PressableProps, StyleSheet, Text } from "react-native";
+import { Animated, GestureResponderEvent, Pressable, PressableProps, StyleSheet, Text, useAnimatedValue } from "react-native";
 
 export default function Button({ text, ...props }: PressableProps & { text: string }) {
+
+    const animatedValue = useAnimatedValue(0);
+
+    const color = animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [STYLES.colors.orange, STYLES.colors.darkOrange]
+    })
+
+    const pressIn = (e: GestureResponderEvent) => {
+        Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: 100,
+            useNativeDriver: true
+        }).start()
+        props.onPressIn && props.onPressIn(e)
+
+    }
+
+    const pressOut = (e: GestureResponderEvent) => {
+        Animated.timing(animatedValue, {
+            toValue: 0,
+            duration: 100,
+            useNativeDriver: true
+        }).start()
+        props.onPressOut && props.onPressOut(e)
+    }
+
+
     return (
-        <Pressable {...props} style={styles.root}>
-            <Text style={styles.text}>{text}</Text>
+        <Pressable {...props} onPressIn={pressIn} onPressOut={pressOut}>
+            <Animated.View style={{ ...styles.root, backgroundColor: color }}>
+                <Text style={styles.text}>{text}</Text>
+            </Animated.View >
         </Pressable>
     )
 }
